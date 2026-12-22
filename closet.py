@@ -18,6 +18,21 @@ def faltantes(nombre_outfit):
 def cambiar_estado(id_prenda, nuevo_estado):
     prendas[id_prenda]["estado"] = nuevo_estado
 
+def agregar_prenda(nombre, categoria):
+    nuevo_id = max(prendas, default=0) + 1
+    prendas[nuevo_id] = {"nombre": nombre, "categoria": categoria, "estado": "disponible"}
+    return nuevo_id
+
+def crear_outfit(nombre, ids):
+    for id_prenda in ids:
+        if id_prenda not in prendas:
+            print(f"No existe la prenda {id_prenda}")
+            return
+    outfits[nombre] = ids
+
+campera = agregar_prenda("Campera de cuero", "abrigo")
+crear_outfit("Noche", [1, campera])
+
 cambiar_estado(2, "prestada")
 
 for nombre in outfits:
